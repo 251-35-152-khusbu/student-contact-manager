@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Details</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="child-shell">
+    <header class="child-header">
+      <div>
+        <h1>Contact Details</h1>
+        <p>Complete profile record loaded via IPC</p>
+      </div>
+      <button id="editFromDetailsBtn" class="btn btn-primary btn-sm" type="button">Edit Contact</button>
+    </header>
+
+    <section class="form-card">
+      <div id="detailsError" class="error-banner" role="alert"></div>
+
+      <div class="details-hero">
+        <div id="detailAvatar" class="avatar avatar-lg academic">--</div>
+        <div>
+          <h2 id="detailFullName">Loading...</h2>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <span id="detailIdBadge" class="contact-id">---</span>
+            <span id="detailCategoryBadge" class="category-badge academic">---</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="completeness-bar">
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-secondary);">
+          <span>Profile Completeness</span>
+          <strong id="completenessLabel">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="completenessFill" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="details-list">
+        <div class="detail-item">
+          <div class="detail-label">Phone Number</div>
+          <div id="detailPhone" class="detail-value">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Email Address</div>
+          <div id="detailEmail" class="detail-value">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Address</div>
+          <div id="detailAddress" class="detail-value">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Record Timestamps</div>
+          <div id="detailTimestamps" class="detail-value">—</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button id="copySummaryBtn" class="btn" type="button">Copy Info</button>
+        <button id="closeBtn" class="btn btn-primary" type="button">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/details-contact.js"></script>
+</body>
+</html>

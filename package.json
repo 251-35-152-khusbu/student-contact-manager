@@ -1,0 +1,22 @@
+{
+  "name": "student-contact-manager",
+  "version": "1.0.0",
+  "description": "Electron.js Section A1: Student Contact Manager with plain HTML, CSS, JavaScript, JSON persistence, multi-window management, and interactive graphical analytics.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/storage.test.js",
+    "test:smoke": "electron tests/electron-smoke.js"
+  },
+  "keywords": [
+    "electron",
+    "contact-manager",
+    "ipc",
+    "contextBridge"
+  ],
+  "author": "Section A1",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

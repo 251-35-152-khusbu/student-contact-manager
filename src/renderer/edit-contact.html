@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Contact</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="child-shell">
+    <header class="child-header">
+      <div>
+        <h1>Edit Contact</h1>
+        <p id="editSubtitle">Loading contact details...</p>
+      </div>
+    </header>
+
+    <form id="editContactForm" class="form-card" novalidate>
+      <div id="formError" class="error-banner" role="alert"></div>
+
+      <div class="form-group">
+        <label for="contactId">Contact ID <span class="req">*</span></label>
+        <input id="contactId" class="form-control" type="text" required />
+        <span class="field-hint">Must remain unique across all contacts.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input id="fullName" class="form-control" type="text" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number <span class="req">*</span></label>
+        <input id="phone" class="form-control" type="tel" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input id="email" class="form-control" type="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category <span class="req">*</span></label>
+        <select id="category" class="form-control" required>
+          <option value="Academic">Academic</option>
+          <option value="Personal">Personal</option>
+          <option value="Professional">Professional</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address <span class="req">*</span></label>
+        <textarea id="address" class="form-control" required></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button id="cancelBtn" class="btn" type="button">Cancel</button>
+        <button id="saveBtn" class="btn btn-primary" type="submit">Save Changes</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/edit-contact.js"></script>
+</body>
+</html>

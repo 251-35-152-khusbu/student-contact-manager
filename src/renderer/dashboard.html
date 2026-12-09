@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Contact Manager — Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">SC</div>
+        <div>
+          <h1>Student Contact Manager</h1>
+          <p>Section A1 • Electron Multi-Window Directory &amp; Visual Analytics</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="toggleThemeBtn" class="btn" type="button" title="Switch Light/Dark Theme">
+          Theme
+        </button>
+        <button id="exportJsonBtn" class="btn" type="button" title="Export contacts to a JSON file">
+          Export JSON
+        </button>
+        <button id="addContactBtn" class="btn btn-primary" type="button">
+          + Add Contact
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive KPI Cards -->
+    <section class="kpi-grid" aria-label="Contact summary">
+      <button class="kpi-card active" data-category="All" type="button">
+        <div>
+          <div class="kpi-label">Total Contacts</div>
+          <div id="kpiTotal" class="kpi-value">0</div>
+          <div class="kpi-sub">All saved records</div>
+        </div>
+        <div class="kpi-badge total">ALL</div>
+      </button>
+
+      <button class="kpi-card" data-category="Academic" type="button">
+        <div>
+          <div class="kpi-label">Academic</div>
+          <div id="kpiAcademic" class="kpi-value">0</div>
+          <div id="kpiAcademicPct" class="kpi-sub">0% of directory</div>
+        </div>
+        <div class="kpi-badge academic">AC</div>
+      </button>
+
+      <button class="kpi-card" data-category="Personal" type="button">
+        <div>
+          <div class="kpi-label">Personal</div>
+          <div id="kpiPersonal" class="kpi-value">0</div>
+          <div id="kpiPersonalPct" class="kpi-sub">0% of directory</div>
+        </div>
+        <div class="kpi-badge personal">PE</div>
+      </button>
+
+      <button class="kpi-card" data-category="Professional" type="button">
+        <div>
+          <div class="kpi-label">Professional</div>
+          <div id="kpiProfessional" class="kpi-value">0</div>
+          <div id="kpiProfessionalPct" class="kpi-sub">0% of directory</div>
+        </div>
+        <div class="kpi-badge professional">PR</div>
+      </button>
+    </section>
+
+    <!-- Graphical Representation Section -->
+    <section class="analytics-section" aria-label="Graphical representation">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>Graphical Contact Analytics</h2>
+          <p>Hover charts for details, click slices or hubs to filter, or click a contact node to open details.</p>
+        </div>
+        <button id="toggleChartsBtn" class="btn btn-sm" type="button">
+          Hide Graphs
+        </button>
+      </div>
+
+      <div id="chartsGrid" class="charts-grid">
+        <!-- Chart 1: Category Donut -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>Category Distribution</h3>
+            <span class="chart-hint">Click slice to filter</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="categoryDonutChart"></canvas>
+          </div>
+          <div id="donutLegend" class="chart-legend"></div>
+        </article>
+
+        <!-- Chart 2: Domain / Timeline Bar Chart -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>Directory Breakdown</h3>
+            <div class="filter-pills">
+              <button class="pill-btn active" data-barmode="domains" type="button">Domains</button>
+              <button class="pill-btn" data-barmode="timeline" type="button">Timeline</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="domainBarChart"></canvas>
+          </div>
+          <div class="chart-hint">Switch between email providers and addition dates</div>
+        </article>
+
+        <!-- Chart 3: Contact Network Graph -->
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h3>Contact Network Graph</h3>
+            <span class="chart-hint">Click node to inspect</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="networkGraphCanvas"></canvas>
+          </div>
+          <div class="chart-hint">Visual hub linking categories to contacts</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contacts Directory Table -->
+    <section class="contacts-panel" aria-label="Contacts directory">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by name, phone, email, or ID..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="search-clear" type="button" title="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-controls">
+          <div class="filter-pills" id="categoryPills">
+            <button class="pill-btn active" data-category="All" type="button">All</button>
+            <button class="pill-btn" data-category="Academic" type="button">Academic</button>
+            <button class="pill-btn" data-category="Personal" type="button">Personal</button>
+            <button class="pill-btn" data-category="Professional" type="button">Professional</button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort contacts">
+            <option value="newest">Sort: Newest First</option>
+            <option value="name-asc">Sort: Name (A-Z)</option>
+            <option value="id-asc">Sort: Contact ID</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Contact</th>
+              <th>Phone Number</th>
+              <th>Email Address</th>
+              <th>Address</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <h3>No matching contacts found</h3>
+        <p>Try clearing your search filter or add a new contact to get started.</p>
+      </div>
+
+      <div class="table-footer">
+        <span id="tableCountText">Showing 0 contacts</span>
+        <span>Persistent JSON storage active • Secure ContextBridge IPC</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <h3 id="deleteModalTitle">Delete Contact</h3>
+      <p id="deleteModalText">Are you sure you want to delete this contact?</p>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" class="btn" type="button">Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger" type="button">Delete Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chartTooltip" class="chart-tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Contact</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="child-shell">
+    <header class="child-header">
+      <div>
+        <h1>Add New Contact</h1>
+        <p>Create a new record saved to local JSON storage.</p>
+      </div>
+    </header>
+
+    <form id="addContactForm" class="form-card" novalidate>
+      <div id="formError" class="error-banner" role="alert"></div>
+
+      <div class="form-group">
+        <label for="contactId">Contact ID <span class="req">*</span></label>
+        <div class="input-row">
+          <input id="contactId" class="form-control" type="text" required placeholder="SCM-1007" />
+          <button id="regenIdBtn" class="btn" type="button" title="Generate unique ID">Auto ID</button>
+        </div>
+        <span class="field-hint">Auto-generated unique ID. Duplicate IDs are rejected.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input id="fullName" class="form-control" type="text" required placeholder="e.g. Ayesha Siddiqua" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number <span class="req">*</span></label>
+        <input id="phone" class="form-control" type="tel" required placeholder="e.g. +880-1712-345678" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input id="email" class="form-control" type="email" required placeholder="e.g. ayesha@university.edu" />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category <span class="req">*</span></label>
+        <select id="category" class="form-control" required>
+          <option value="">Select a category...</option>
+          <option value="Academic">Academic</option>
+          <option value="Personal">Personal</option>
+          <option value="Professional">Professional</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address <span class="req">*</span></label>
+        <textarea id="address" class="form-control" required placeholder="Street, building, or city address"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button id="cancelBtn" class="btn" type="button">Cancel</button>
+        <button id="saveBtn" class="btn btn-primary" type="submit">Save Contact</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/add-contact.js"></script>
+</body>
+</html>
