@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "echo Skipping desktop Electron install for static web preview",
+  "buildCommand": "echo Static preview ready",
+  "outputDirectory": ".",
   "redirects": [
     {
       "source": "/",
